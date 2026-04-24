@@ -1,0 +1,26 @@
+name: 7/24 Minecraft Bot
+
+on:
+  workflow_dispatch: # Manuel başlatma butonu açar
+  schedule:
+    - cron: '0 */6 * * *' # Her 6 saatte bir botu tazeler
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Node.js Kur
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+          
+      - name: Modülleri Yükle
+        run: npm install
+        
+      - name: Botu Başlat
+        run: node index.js
+        env:
+          # Botun kapanmaması için GitHub'ın verdiği süre (max 6 saat)
+          NODE_OPTIONS: "--max-old-space-size=4096"
